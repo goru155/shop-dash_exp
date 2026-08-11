@@ -1,0 +1,79 @@
+/* === GLOBAL BASE (shared across all admin pages) === */
+body {
+  margin: 0;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  box-sizing: border-box;
+}
+
+.card {
+  background: white;
+  margin: 30px;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;   /* NEW: responsive layout */
+}
+
+input, select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  min-width: 160px;  /* NEW: better spacing */
+}
+
+/* NEW: stepper buttons look clean */
+.qtyStepper button {
+  padding: 6px 10px;
+  border: none;
+  background: #6b3fa0;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Sales Activity Toggle Button Styling - Traditional Segmented Group */
+.activity-toggle-group {
+  display: inline-flex;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.activity-toggle-btn {
+  border: none;
+  border-right: 1px solid #ced4da;
+  background: #ffffff;
+  padding: 6px 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #495057;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  outline: none;
+}
+
+.activity-toggle-btn:last-child {
+  border-right: none;
+}
+
+.activity-toggle-btn.active {
+  background: #6b3fa0;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.activity-toggle-btn:hover:not(.active) {
+  background: #f8f9fa;
+  color: #212529;
+}
+

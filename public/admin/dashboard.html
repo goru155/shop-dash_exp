@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+
+  <!-- ✅ Mobile Responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nav.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      box-sizing: border-box;
+    }
+
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 20px auto;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .metric-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      border-top: 4px solid #6b3fa0;
+    }
+
+    .metric-card.success { border-top-color: #28a745; }
+    .metric-card.warning { border-top-color: #ffc107; }
+    .metric-card.danger { border-top-color: #dc3545; }
+
+    .metric-card h4 {
+      margin: 0 0 10px 0;
+      color: #666;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .metric-card h2 {
+      margin: 0;
+      color: #333;
+      font-size: 2.2rem;
+    }
+
+    .section-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .section-card h3 {
+      margin-top: 0;
+      color: #333;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #555;
+    }
+
+    tr:hover {
+      background: #f1f3f5;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    
+    .badge-credit { background: #fff3cd; color: #856404; }
+    .badge-advance { background: #d4edda; color: #155724; }
+    .badge-cash { background: #e2e3e5; color: #383d41; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h3>Shop Admin</h3>
+  <nav>
+    <a href="dashboard.html" style="text-decoration: underline;">Dashboard</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="customers.html">Customers</a>
+    <a href="billing.html">Billing</a>
+    <a href="#" onclick="logout()" style="color: #ffcccc;">Logout</a>
+  </nav>
+</header>
+
+<div class="dashboard-container">
+  
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <h4>Total Customers</h4>
+      <h2 id="totalCustomersCount">...</h2>
+    </div>
+    
+    <div class="metric-card success">
+      <h4>Total Revenue</h4>
+      <h2 id="totalRevenueAmount">...</h2>
+    </div>
+
+    <div class="metric-card danger" style="cursor: pointer;" onclick="location.href='inventory.html?filter=lowstock'">
+      <h4>Low Stock Alerts</h4>
+      <h2 id="lowStockCount">...</h2>
+    </div>
+  </div>
+
+  <div class="section-card" style="margin-bottom: 30px;">
+    <h3>Customer Lookup</h3>
+    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+      <select id="dashboardCustomerSelect" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc; max-width: 400px;">
+        <option value="">Select a customer...</option>
+      </select>
+    </div>
+    <div id="customerLookupResult" style="display: none; padding: 20px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #6b3fa0;">
+      <h4 style="margin-top: 0; margin-bottom: 15px;" id="lookupName">Customer Name</h4>
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+        <div>
+          <span style="color: #666; font-size: 0.9rem;">Total Sales (Credit)</span><br>
+          <strong id="lookupCredit" style="font-size: 1.2rem;">₹ 0</strong>
+        </div>
+        <div>
+          <span style="color: #666; font-size: 0.9rem;">Total Payments (Advance)</span><br>
+          <strong id="lookupAdvance" style="font-size: 1.2rem;">₹ 0</strong>
+        </div>
+        <div>
+          <span style="color: #666; font-size: 0.9rem;">Net Outstanding</span><br>
+          <strong id="lookupOutstanding" style="font-size: 1.2rem; color: #dc3545;">₹ 0</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+      <h3 style="margin: 0;">Recent Sales Activity</h3>
+      <div class="activity-toggle-group">
+        <button id="activityToggleCash" class="activity-toggle-btn active" data-type="cash">Cash</button>
+        <button id="activityToggleCredit" class="activity-toggle-btn" data-type="credit">Credit</button>
+      </div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Amount</th>
+            <th>Payment</th>
+          </tr>
+        </thead>
+        <tbody id="recentActivityTable">
+          <tr><td colspan="6" style="text-align: center;">Loading activity...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js" type="module"></script>
+
+</body>
+</html>
